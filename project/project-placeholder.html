@@ -4,9 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Rà soát hồ sơ thực phẩm — Trương Anh Phúc</title>
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&amp;display=swap">
+    <title>Ứng dụng rà soát hồ sơ công bố thực phẩm — Trương Anh Phúc</title>
     <style>
         :root {
             --background: #f8f7f2;
@@ -26,7 +24,7 @@
             margin: 0;
             background: var(--background);
             color: var(--text);
-            font: 1.0625rem / 1.7 "Be Vietnam Pro", Arial, sans-serif;
+            font: 1.0625rem / 1.7 Arial, sans-serif;
         }
 
         a {
@@ -63,11 +61,11 @@
         }
 
         h1 {
-            font-size: clamp(2.3rem, 6vw, 4.25rem);
+            font-size: clamp(1.75rem, 4vw, 2.65rem);
         }
 
         h2 {
-            font-size: clamp(1.65rem, 4vw, 2.2rem);
+            font-size: clamp(1.4rem, 3vw, 1.75rem);
         }
 
         .subtitle {
@@ -125,12 +123,14 @@
             }
 
             section {
-                scroll-margin-top: 6rem;
+                scroll-margin-top: 10rem;
             }
         }
 
-        .draft {
-            color: var(--muted);
+        .article-content h3 {
+            margin: 1.5rem 0 .5rem;
+            font-size: 1.125rem;
+            line-height: 1.4;
         }
 
         .stack {
@@ -226,21 +226,37 @@
 
         <article>
             <header>
-                <h1>Rà soát hồ sơ thực phẩm</h1>
-                <p class="subtitle">Hệ thống rà soát tuân thủ các quy định về hình thức và thành phần thực phẩm</p>
+                <h1>Ứng dụng rà soát hồ sơ công bố thực phẩm</h1>
+                <p class="subtitle">Mô tả sản phẩm và triển khai MVP nội bộ</p>
             </header>
 
             <div class="article-layout">
                 <nav class="toc" aria-label="Mục lục bài viết">
-                    <a href="#van-de-va-giai-phap" aria-current="location">Vấn đề và giải pháp</a>
+                    <a href="#van-de" aria-current="location">Vấn đề và yêu cầu</a>
+                    <a href="#giai-phap">Giải pháp</a>
                     <a href="#trien-khai">Triển khai</a>
+                    <a href="#dau-ra">Đầu ra</a>
                 </nav>
 
                 <div class="article-content">
 
-                    <section id="van-de-va-giai-phap">
-                        <h2>Vấn đề và giải pháp</h2>
-                        <p class="draft">[Placeholder 1]</p>
+                    <section id="van-de">
+                        <h2>Vấn đề cần giải quyết</h2>
+                        <p>Một bộ hồ sơ thực phẩm có thể gồm bản công bố thành phẩm, nhiều bản tự công bố nguyên liệu và nhãn sản phẩm. Người rà soát phải lần theo từng nguyên liệu, xác định nhóm thực phẩm, rồi đối chiếu điều kiện sử dụng phụ gia trong các nguồn quy định liên quan. Ứng dụng tập hợp các kết quả này theo từng thành phẩm và giữ vị trí bằng chứng để người rà soát kiểm tra lại nhanh hơn.</p>
+
+                        <h3>Đầu vào</h3>
+                        <p>Người dùng tải lên một tệp ZIP hoặc chọn một thư mục chứa các bản công bố và tự công bố sản phẩm thực phẩm. Hệ thống tiếp nhận tệp PDF và DOCX, giữ đường dẫn gốc trong bộ hồ sơ và gộp các bản tài liệu trùng nội dung. Nếu có nhiều thành phẩm, nên đặt hồ sơ và nguyên liệu tương ứng trong thư mục riêng của từng thành phẩm để hỗ trợ ghép đúng bộ.</p>
+
+                        <h3>Yêu cầu rà soát</h3>
+                        <p><strong>Xác định nhóm thực phẩm.</strong> Dựa vào tên sản phẩm, thành phần, mục đích sử dụng và độ tuổi ghi trong hồ sơ. Đánh dấu trường hợp thiếu bằng chứng hoặc thông tin mâu thuẫn.</p>
+                        <p><strong>Đối chiếu thành phần.</strong> Ghép từng nguyên liệu với bản tự công bố tương ứng khi có đủ căn cứ. Tra tên hoặc mã INS của phụ gia theo nhóm thực phẩm và điều kiện sử dụng, gồm giới hạn độ tuổi hoặc hàm lượng khi hồ sơ có đủ dữ liệu để đối chiếu.</p>
+                        <p><strong>Kiểm tra cách trình bày và nguồn.</strong> Gắn cờ các lỗi chính tả thường gặp, cách ghi phụ gia, dấu ngoặc và mục thành phần chưa đọc đủ. Nêu rõ khi dữ liệu hoặc nguồn đối chiếu chưa đủ để kết luận.</p>
+                    </section>
+
+                    <section id="giai-phap">
+                        <h2>Giải pháp</h2>
+                        <h3>Hình thức sản phẩm</h3>
+                        <p>Ứng dụng web dùng nội bộ. Người dùng đăng nhập bằng tài khoản được cấp, tải hồ sơ lên, theo dõi trạng thái xử lý, mở lại báo cáo trong lịch sử và tải kết quả về.</p>
                     </section>
 
                     <section id="trien-khai">
@@ -328,7 +344,30 @@
                                 </div>
                             </div>
                         </figure>
-                        <p class="draft">[Placeholder 2]</p>
+                        <h3>Giải thích lựa chọn kỹ thuật</h3>
+
+                        <h4>Triển khai MVP theo nhu cầu xử lý</h4>
+                        <p>Netlify phục vụ giao diện web. Amazon Cognito quản lý đăng nhập và Amazon API Gateway kiểm tra token ở các đường dẫn xử lý hồ sơ. AWS Lambda xử lý yêu cầu tạo lượt và chạy phân tích ở chế độ nền qua Amazon SQS. Mô hình này phù hợp với MVP có số lượt sử dụng chưa đều vì không cần duy trì máy chủ xử lý chạy liên tục.</p>
+
+                        <h4>Đọc hồ sơ và tra cứu quy định</h4>
+                        <p>Với PDF chưa có kết quả lưu, Poppler kết xuất trang thành ảnh và Qwen đọc nội dung qua OpenRouter. Khi trang đầu xác định tài liệu là bản công bố hoặc tự công bố, hệ thống đọc các trang còn lại. Với DOCX, hệ thống trích xuất trực tiếp phần văn bản. Mỗi bản chép giữ thông tin tệp và trang để đối chiếu.</p>
+                        <p>JEV hỗ trợ đề xuất mã nhóm và nối hồ sơ nguyên liệu với thành phần đã khai. Chương trình dùng nhóm và bằng chứng thu được để tra các dòng quy định trong cơ sở dữ liệu SQLite theo ngày áp dụng. Văn bản hợp nhất 09/VBHN-BYT là nguồn đối chiếu trong nước. Tiêu chuẩn chung Codex về phụ gia thực phẩm (CXS 192-1995) được trình bày ở phần tham chiếu riêng. Các dòng tra được đi kèm nguồn và điều kiện áp dụng.</p>
+
+                        <h4>Lưu trữ hồ sơ và dùng lại kết quả đã đọc</h4>
+                        <p>Amazon S3 lưu hồ sơ gốc, báo cáo JSON và cache bản chép từng trang. DynamoDB lưu lịch sử, trạng thái xử lý và hạn mức gửi hồ sơ theo tài khoản.</p>
+                        <p>Với PDF, khóa tra cứu gồm tài khoản, phiên bản quy trình đọc và mã SHA-256 của toàn bộ nội dung tệp. Khi cùng tài khoản gửi lại PDF có nội dung trùng, hệ thống dùng bản chép đã lưu thay cho việc kết xuất ảnh và gọi Qwen lần nữa. Mỗi tài khoản hiện có cache riêng. Nếu khách hàng cần dùng chung, có thể mở rộng cache cho các tài khoản được phép dùng chung tài liệu, sau khi thống nhất phạm vi phân quyền.</p>
+
+                        <h4>Phương án vận hành sau MVP</h4>
+                        <p>Khi ngân sách được duyệt và quy trình vận hành ổn định, phương án dự kiến là chuyển phần xử lý sang máy chủ ảo thuê riêng như VPS hoặc AWS EC2. Có thể tiếp tục dùng S3 để lưu tệp và báo cáo. Trước khi đưa hồ sơ thật vào vận hành, cần chốt quyền truy cập, thời hạn lưu hồ sơ và phạm vi dữ liệu được phép gửi đến dịch vụ AI.</p>
+                    </section>
+
+                    <section id="dau-ra">
+                        <h2>Đầu ra</h2>
+                        <p>Sau khi xử lý, hệ thống hiển thị báo cáo theo từng thành phẩm trên web và cho phép tải bản JSON. Người rà soát có thể xem lại báo cáo từ lịch sử của tài khoản.</p>
+                        <p><strong>Kết quả thành phần.</strong> Hiển thị nhóm thực phẩm, đối tượng sử dụng, cây liên kết nguyên liệu và kết quả đạt hoặc không đạt trong phạm vi các tiêu chí được kiểm tra. Các trường hợp thiếu căn cứ hoặc có mâu thuẫn đi kèm lý do cần xác minh.</p>
+                        <p><strong>Đối chiếu phụ gia.</strong> Liệt kê tên hoặc mã INS nhận diện được, điều kiện áp dụng và nguồn của từng dòng đối chiếu. Những mục phụ thuộc vào độ tuổi, nhóm sản phẩm hoặc hàm lượng được gắn cờ khi phát hiện sai khác.</p>
+                        <p><strong>Bằng chứng và lỗi trình bày.</strong> Hiển thị các vị trí cần kiểm tra về chính tả, cách ghi thành phần, hồ sơ chưa ghép được và trang cần đọc lại. Mỗi phát hiện có bằng chứng sẽ dẫn đến bản chép theo tệp và trang tương ứng.</p>
+                        <p>Báo cáo là căn cứ để người phụ trách rà soát và xác nhận kết luận trước khi sử dụng chính thức.</p>
                     </section>
                 </div>
             </div>
