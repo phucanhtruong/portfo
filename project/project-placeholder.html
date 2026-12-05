@@ -2,14 +2,134 @@
 <html lang="vi">
 <head>
     <meta charset="utf-8">
-    <title>[PROJECT TITLE]</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rà soát hồ sơ thực phẩm — Trương Anh Phúc</title>
+    <style>
+        :root {
+            --background: #f8f7f2;
+            --surface: #fffdf8;
+            --text: #202822;
+            --muted: #4f5e54;
+            --accent: #2f624d;
+            --line: #d4ded5;
+            --soft: #e8efe8;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font: 1.0625rem / 1.7 "Segoe UI", system-ui, sans-serif;
+        }
+
+        a { color: var(--accent); text-underline-offset: .2em; }
+        a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+        main {
+            max-width: 52rem;
+            margin: 0 auto;
+            padding: clamp(1rem, 5vw, 3rem) clamp(1rem, 5vw, 2.5rem) 5rem;
+        }
+
+        header { margin: 2.75rem 0 1.75rem; }
+
+        h1, h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.15;
+            margin: 0;
+        }
+
+        h1 { font-size: clamp(2.3rem, 6vw, 4.25rem); }
+        h2 { font-size: clamp(1.65rem, 4vw, 2.2rem); }
+        .subtitle { margin: .75rem 0 0; color: var(--muted); }
+
+        .toc {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem 1.5rem;
+            padding: .8rem 0;
+            border-block: 1px solid var(--line);
+            font-size: .95rem;
+        }
+
+        section { margin-top: 3rem; scroll-margin-top: 1rem; }
+        .draft { color: var(--muted); }
+
+        .stack {
+            margin: 1.5rem 0;
+            padding: 1.15rem;
+            border: 1px solid var(--line);
+            border-radius: .75rem;
+            background: var(--soft);
+        }
+
+        .stack figcaption { margin-bottom: .7rem; font-weight: 650; }
+
+        .stack-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+            gap: .75rem;
+            margin: 0;
+        }
+
+        .stack-grid div {
+            padding: .85rem;
+            border: 1px solid var(--line);
+            border-radius: .5rem;
+            background: var(--surface);
+        }
+
+        .stack-grid dt { font-weight: 650; }
+        .stack-grid dd { margin: .35rem 0 0; color: var(--muted); font-size: .9rem; }
+    </style>
 </head>
 <body>
 
-<p><a href="index.html">← Quay lại Projects</a></p>
+<main>
+    <a href="index.html">← Quay lại Projects</a>
 
-<h1>[PROJECT TITLE]</h1>
-<p>[VIẾT VỀ DỰ ÁN NÀY Ở ĐÂY.]</p>
+    <article>
+        <header>
+            <h1>Rà soát hồ sơ thực phẩm</h1>
+            <p class="subtitle">Trợ lý rà soát tuân thủ thực phẩm</p>
+        </header>
+
+        <nav class="toc" aria-label="Mục lục bài viết">
+            <a href="#van-de-va-giai-phap">Vấn đề và giải pháp</a>
+            <a href="#trien-khai">Triển khai</a>
+        </nav>
+
+        <section id="van-de-va-giai-phap">
+            <h2>Vấn đề và giải pháp</h2>
+            <p class="draft">[Placeholder 1]</p>
+        </section>
+
+        <section id="trien-khai">
+            <h2>Triển khai</h2>
+            <figure class="stack">
+                <figcaption>Tech stack</figcaption>
+                <dl class="stack-grid">
+                    <div>
+                        <dt>Giao diện</dt>
+                        <dd>HTML, CSS, JavaScript</dd>
+                    </div>
+                    <div>
+                        <dt>Logic</dt>
+                        <dd>Python</dd>
+                        <dd>Qwen3.7 Flash, GLM 5.3 Flash, JEV 1.13</dd>
+                    </div>
+                    <div>
+                        <dt>Hạ tầng</dt>
+                        <dd>Netlify, AWS</dd>
+                    </div>
+                </dl>
+            </figure>
+            <p class="draft">[Placeholder 2]</p>
+        </section>
+    </article>
+</main>
 
 </body>
 </html>
