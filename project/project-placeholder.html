@@ -1,10 +1,12 @@
 <!doctype html>
 <html lang="vi">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Rà soát hồ sơ thực phẩm — Trương Anh Phúc</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&amp;display=swap">
     <style>
         :root {
             --background: #f8f7f2;
@@ -16,7 +18,9 @@
             --soft: #e8efe8;
         }
 
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
@@ -25,8 +29,15 @@
             font: 1.0625rem / 1.7 "Be Vietnam Pro", Arial, sans-serif;
         }
 
-        a { color: var(--accent); text-underline-offset: .2em; }
-        a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        a {
+            color: var(--accent);
+            text-underline-offset: .2em;
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+        }
 
         main {
             max-width: 68rem;
@@ -41,16 +52,28 @@
             gap: clamp(1.5rem, 4vw, 3rem);
         }
 
-        header { margin: 2.75rem 0 1.75rem; }
+        header {
+            margin: 2.75rem 0 1.75rem;
+        }
 
-        h1, h2 {
+        h1,
+        h2 {
             line-height: 1.25;
             margin: 0;
         }
 
-        h1 { font-size: clamp(2.3rem, 6vw, 4.25rem); }
-        h2 { font-size: clamp(1.65rem, 4vw, 2.2rem); }
-        .subtitle { margin: .75rem 0 0; color: var(--muted); }
+        h1 {
+            font-size: clamp(2.3rem, 6vw, 4.25rem);
+        }
+
+        h2 {
+            font-size: clamp(1.65rem, 4vw, 2.2rem);
+        }
+
+        .subtitle {
+            margin: .75rem 0 0;
+            color: var(--muted);
+        }
 
         .toc {
             position: sticky;
@@ -69,7 +92,9 @@
             text-decoration: none;
         }
 
-        .toc a:hover { color: var(--accent); }
+        .toc a:hover {
+            color: var(--accent);
+        }
 
         .toc a[aria-current="location"] {
             border-inline-start-color: var(--accent);
@@ -78,15 +103,35 @@
             font-weight: 600;
         }
 
-        section { margin-top: 3rem; scroll-margin-top: 1.5rem; }
-        section:first-child { margin-top: 0; }
+        section {
+            margin-top: 3rem;
+            scroll-margin-top: 1.5rem;
+        }
+
+        section:first-child {
+            margin-top: 0;
+        }
 
         @media (max-width: 48rem) {
-            .article-layout { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
-            .toc { top: 0; z-index: 1; background: var(--background); }
-            section { scroll-margin-top: 6rem; }
+            .article-layout {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 1.75rem;
+            }
+
+            .toc {
+                top: 0;
+                z-index: 1;
+                background: var(--background);
+            }
+
+            section {
+                scroll-margin-top: 6rem;
+            }
         }
-        .draft { color: var(--muted); }
+
+        .draft {
+            color: var(--muted);
+        }
 
         .stack {
             margin: 1.5rem 0;
@@ -96,9 +141,15 @@
             background: var(--soft);
         }
 
-        .stack figcaption { margin-bottom: .7rem; font-weight: 650; }
+        .stack figcaption {
+            margin-bottom: .7rem;
+            font-weight: 650;
+        }
 
-        .diagram-scroll { overflow-x: auto; }
+        .diagram-scroll {
+            overflow-x: auto;
+        }
+
         .diagram-scroll:focus-visible {
             outline: 2px solid var(--accent);
             outline-offset: 3px;
@@ -123,8 +174,16 @@
             font-weight: 600;
         }
 
-        .diagram svg { position: absolute; inset: 0; color: var(--accent); }
-        .diagram svg text { fill: var(--muted); font-size: 11px; }
+        .diagram svg {
+            position: absolute;
+            inset: 0;
+            color: var(--accent);
+        }
+
+        .diagram svg text {
+            fill: var(--muted);
+            font-size: 11px;
+        }
 
         .diagram-node {
             position: absolute;
@@ -142,7 +201,11 @@
             text-align: center;
         }
 
-        .diagram-node small { display: block; color: var(--muted); font-size: .75rem; }
+        .diagram-node small {
+            display: block;
+            color: var(--muted);
+            font-size: .75rem;
+        }
 
         .logic {
             display: block;
@@ -153,154 +216,153 @@
             color: var(--text);
         }
 
-        .stack-notes { margin-top: .75rem; font-size: .875rem; color: var(--muted); }
-        .stack-notes p { margin: .45rem 0 0; }
     </style>
 </head>
+
 <body>
 
-<main>
-    <a href="index.html">← Quay lại Projects</a>
+    <main>
+        <a href="index.html">← Quay lại Projects</a>
 
-    <article>
-        <header>
-            <h1>Rà soát hồ sơ thực phẩm</h1>
-            <p class="subtitle">Trợ lý rà soát tuân thủ thực phẩm</p>
-        </header>
+        <article>
+            <header>
+                <h1>Rà soát hồ sơ thực phẩm</h1>
+                <p class="subtitle">Hệ thống rà soát tuân thủ các quy định về hình thức và thành phần thực phẩm</p>
+            </header>
 
-        <div class="article-layout">
-            <nav class="toc" aria-label="Mục lục bài viết">
-                <a href="#van-de-va-giai-phap" aria-current="location">Vấn đề và giải pháp</a>
-                <a href="#trien-khai">Triển khai</a>
-            </nav>
+            <div class="article-layout">
+                <nav class="toc" aria-label="Mục lục bài viết">
+                    <a href="#van-de-va-giai-phap" aria-current="location">Vấn đề và giải pháp</a>
+                    <a href="#trien-khai">Triển khai</a>
+                </nav>
 
-            <div class="article-content">
+                <div class="article-content">
 
-        <section id="van-de-va-giai-phap">
-            <h2>Vấn đề và giải pháp</h2>
-            <p class="draft">[Placeholder 1]</p>
-        </section>
+                    <section id="van-de-va-giai-phap">
+                        <h2>Vấn đề và giải pháp</h2>
+                        <p class="draft">[Placeholder 1]</p>
+                    </section>
 
-        <section id="trien-khai">
-            <h2>Triển khai</h2>
-            <figure class="stack">
-                <figcaption id="stack-title">Sơ đồ triển khai</figcaption>
-                <div class="diagram-scroll" role="region" aria-labelledby="stack-title" tabindex="0">
-                    <div class="diagram">
-                        <div class="aws-boundary">AWS Cloud</div>
-                        <svg width="714" height="648" viewBox="0 0 714 648" aria-hidden="true">
-                            <defs>
-                                <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4"
-                                    markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                                    <path d="M0 0 L8 4 L0 8 Z" fill="currentColor"/>
-                                </marker>
-                            </defs>
-                            <g fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)">
-                                <!-- Netlify → trình duyệt → API Gateway / S3 -->
-                                <path d="M170 44 H250"/>
-                                <path d="M357 67 V155"/>
-                                <path d="M250 61 H213 V105 H97 V242" marker-start="url(#arrow)"/>
-                                <!-- Gateway → API Lambda, API Lambda ↔ Cognito / S3 / DynamoDB -->
-                                <path d="M357 205 V242"/>
-                                <path d="M464 261 H544" marker-start="url(#arrow)"/>
-                                <path d="M250 261 H170" marker-start="url(#arrow)"/>
-                                <path d="M464 281 H617 V400" marker-start="url(#arrow)"/>
-                                <!-- S3 → SQS → worker, SQS → DLQ -->
-                                <path d="M97 292 V400"/>
-                                <path d="M170 423 H250"/>
-                                <path d="M97 450 V490"/>
-                                <!-- Worker ↔ S3 / DynamoDB / OpenRouter -->
-                                <path d="M300 400 V355 H197 V285 H170" marker-start="url(#arrow)"/>
-                                <path d="M464 423 H544" marker-start="url(#arrow)"/>
-                                <path d="M357 528 V600" marker-start="url(#arrow)"/>
-                            </g>
-                            <path d="M617 242 V180 H464" fill="none" stroke="currentColor"
-                                stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
-                            <text x="114" y="98">URL ký sẵn</text>
-                            <text x="367" y="110">HTTPS</text>
-                            <text x="500" y="172">Nguồn phát JWT</text>
-                            <text x="107" y="343">Sự kiện tải lên</text>
-                            <text x="207" y="348">Hồ sơ / báo cáo</text>
-                            <text x="367" y="583">Gọi model</text>
-                        </svg>
+                    <section id="trien-khai">
+                        <h2>Triển khai</h2>
+                        <figure class="stack">
+                            <figcaption id="stack-title">Sơ đồ triển khai</figcaption>
+                            <div class="diagram-scroll" role="region" aria-labelledby="stack-title" tabindex="0">
+                                <div class="diagram">
+                                    <div class="aws-boundary">AWS Cloud</div>
+                                    <svg width="714" height="648" viewBox="0 0 714 648" aria-hidden="true">
+                                        <defs>
+                                            <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6"
+                                                markerHeight="6" orient="auto-start-reverse">
+                                                <path d="M0 0 L8 4 L0 8 Z" fill="currentColor" />
+                                            </marker>
+                                        </defs>
+                                        <g fill="none" stroke="currentColor" stroke-width="1.5"
+                                            marker-end="url(#arrow)">
+                                            <!-- Netlify → trình duyệt → API Gateway / S3 -->
+                                            <path d="M170 44 H250" />
+                                            <path d="M357 67 V155" />
+                                            <path d="M250 61 H213 V105 H97 V242" marker-start="url(#arrow)" />
+                                            <!-- Gateway → API Lambda, API Lambda ↔ Cognito / S3 / DynamoDB -->
+                                            <path d="M357 205 V242" />
+                                            <path d="M464 261 H544" marker-start="url(#arrow)" />
+                                            <path d="M250 261 H170" marker-start="url(#arrow)" />
+                                            <path d="M464 281 H617 V400" marker-start="url(#arrow)" />
+                                            <!-- S3 → SQS → worker, SQS → DLQ -->
+                                            <path d="M97 292 V400" />
+                                            <path d="M170 423 H250" />
+                                            <path d="M97 450 V490" />
+                                            <!-- Worker ↔ S3 / DynamoDB / OpenRouter -->
+                                            <path d="M300 400 V355 H197 V285 H170" marker-start="url(#arrow)" />
+                                            <path d="M464 423 H544" marker-start="url(#arrow)" />
+                                            <path d="M357 528 V600" marker-start="url(#arrow)" />
+                                        </g>
+                                        <path d="M617 242 V180 H464" fill="none" stroke="currentColor"
+                                            stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)" />
+                                        <text x="114" y="98">URL ký sẵn</text>
+                                        <text x="367" y="110">HTTPS</text>
+                                        <text x="500" y="172">Nguồn phát JWT</text>
+                                        <text x="107" y="343">Sự kiện tải lên</text>
+                                        <text x="207" y="348">Hồ sơ / báo cáo</text>
+                                        <text x="367" y="583">Gọi model</text>
+                                    </svg>
 
-                        <div class="diagram-node" style="--x:24px; --y:16px;">
-                            <strong>Netlify</strong><small>HTML · CSS · JavaScript</small>
-                        </div>
-                        <div class="diagram-node" style="--x:250px; --y:16px; --width:214px;">
-                            <strong>Trình duyệt</strong><small>Giao diện người dùng</small>
-                        </div>
-                        <div class="diagram-node" style="--x:250px; --y:155px; --width:214px;">
-                            <strong>API Gateway</strong><small>Kiểm tra JWT cho yêu cầu hồ sơ</small>
-                        </div>
-                        <div class="diagram-node" style="--x:250px; --y:242px; --width:214px;">
-                            <strong>Lambda API</strong><small>Đăng nhập · cấp URL ký · lịch sử</small>
-                        </div>
-                        <div class="diagram-node" style="--x:544px; --y:242px;">
-                            <strong>Amazon Cognito</strong><small>Xác thực tài khoản</small>
-                        </div>
-                        <div class="diagram-node" style="--x:24px; --y:242px;">
-                            <strong>Amazon S3</strong><small>Hồ sơ · cache · báo cáo</small>
-                        </div>
-                        <div class="diagram-node" style="--x:24px; --y:400px;">
-                            <strong>Amazon SQS</strong><small>Hàng đợi xử lý</small>
-                        </div>
-                        <div class="diagram-node" style="--x:24px; --y:490px;">
-                            <strong>SQS DLQ</strong><small>Thông báo lỗi lặp lại</small>
-                        </div>
-                        <div class="diagram-node" style="--x:250px; --y:400px; --width:214px; --height:128px;">
-                            <strong>Lambda Worker</strong>
-                            <div class="logic">
-                                <strong>Logic</strong>
+                                    <div class="diagram-node" style="--x:24px; --y:16px;">
+                                        <strong>Netlify</strong><small>HTML · CSS · JavaScript</small>
+                                    </div>
+                                    <div class="diagram-node" style="--x:250px; --y:16px; --width:214px;">
+                                        <strong>Trình duyệt</strong><small>Giao diện người dùng</small>
+                                    </div>
+                                    <div class="diagram-node" style="--x:250px; --y:155px; --width:214px;">
+                                        <strong>API Gateway</strong><small>Kiểm tra JWT cho yêu cầu hồ sơ</small>
+                                    </div>
+                                    <div class="diagram-node" style="--x:250px; --y:242px; --width:214px;">
+                                        <strong>Lambda API</strong><small>Đăng nhập · cấp URL ký · lịch sử</small>
+                                    </div>
+                                    <div class="diagram-node" style="--x:544px; --y:242px;">
+                                        <strong>Amazon Cognito</strong><small>Xác thực tài khoản</small>
+                                    </div>
+                                    <div class="diagram-node" style="--x:24px; --y:242px;">
+                                        <strong>Amazon S3</strong><small>Hồ sơ · cache · báo cáo</small>
+                                    </div>
+                                    <div class="diagram-node" style="--x:24px; --y:400px;">
+                                        <strong>Amazon SQS</strong><small>Hàng đợi xử lý</small>
+                                    </div>
+                                    <div class="diagram-node" style="--x:24px; --y:490px;">
+                                        <strong>SQS DLQ</strong><small>Thông báo lỗi lặp lại</small>
+                                    </div>
+                                    <div class="diagram-node"
+                                        style="--x:250px; --y:400px; --width:214px; --height:128px;">
+                                        <strong>Lambda Worker</strong>
+                                        <div class="logic">
+                                            <strong>Logic</strong>
+                                        </div>
+                                    </div>
+                                    <div class="diagram-node" style="--x:544px; --y:400px;">
+                                        <strong>Amazon DynamoDB</strong><small>Trạng thái lượt xử lý</small>
+                                    </div>
+                                    <div class="diagram-node"
+                                        style="--x:250px; --y:600px; --width:214px; --height:40px;">
+                                        <strong>OpenRouter</strong>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                        <div class="diagram-node" style="--x:544px; --y:400px;">
-                            <strong>Amazon DynamoDB</strong><small>Trạng thái lượt xử lý</small>
-                        </div>
-                        <div class="diagram-node" style="--x:250px; --y:600px; --width:214px; --height:40px;">
-                            <strong>OpenRouter</strong>
-                        </div>
-                    </div>
+                        </figure>
+                        <p class="draft">[Placeholder 2]</p>
+                    </section>
                 </div>
-                <div class="stack-notes">
-                    <p>Netlify phục vụ giao diện. Trình duyệt gọi API Gateway để đăng nhập, lấy lịch sử và xin URL ký sẵn để tải hồ sơ hoặc đọc báo cáo trực tiếp từ S3.</p>
-                    <p>S3 phát sự kiện vào SQS khi có hồ sơ mới. Lambda Worker nhận sự kiện, gọi model qua OpenRouter, lưu báo cáo ở S3 và cập nhật trạng thái ở DynamoDB.</p>
-                </div>
-            </figure>
-            <p class="draft">[Placeholder 2]</p>
-        </section>
             </div>
-        </div>
-    </article>
-</main>
+        </article>
+    </main>
 
-<script>
-    const toc = document.querySelector('.toc');
-    const links = [...toc.querySelectorAll('a')];
-    const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+    <script>
+        const toc = document.querySelector('.toc');
+        const links = [...toc.querySelectorAll('a')];
+        const sections = links.map(link => document.getElementById(link.hash.slice(1)));
 
-    function updateOutline() {
-        const readingLine = Math.max(96, toc.getBoundingClientRect().bottom + 16);
-        const page = document.documentElement;
-        const atBottom = page.scrollTop > 0 && page.scrollHeight - page.clientHeight - page.scrollTop <= 2;
-        let active = 0;
+        function updateOutline() {
+            const readingLine = Math.max(96, toc.getBoundingClientRect().bottom + 16);
+            const page = document.documentElement;
+            const atBottom = page.scrollTop > 0 && page.scrollHeight - page.clientHeight - page.scrollTop <= 2;
+            let active = 0;
 
-        sections.forEach((section, index) => {
-            if (atBottom || section.getBoundingClientRect().top <= readingLine) active = index;
-        });
+            sections.forEach((section, index) => {
+                if (atBottom || section.getBoundingClientRect().top <= readingLine) active = index;
+            });
 
-        links.forEach((link, index) => {
-            if (index === active) link.setAttribute('aria-current', 'location');
-            else link.removeAttribute('aria-current');
-        });
-    }
+            links.forEach((link, index) => {
+                if (index === active) link.setAttribute('aria-current', 'location');
+                else link.removeAttribute('aria-current');
+            });
+        }
 
-    window.addEventListener('scroll', updateOutline, { passive: true });
-    window.addEventListener('resize', updateOutline);
-    window.addEventListener('pageshow', updateOutline);
-    window.addEventListener('hashchange', updateOutline);
-    updateOutline();
-</script>
+        window.addEventListener('scroll', updateOutline, { passive: true });
+        window.addEventListener('resize', updateOutline);
+        window.addEventListener('pageshow', updateOutline);
+        window.addEventListener('hashchange', updateOutline);
+        updateOutline();
+    </script>
 
 </body>
+
 </html>
