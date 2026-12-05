@@ -29,9 +29,16 @@
         a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
         main {
-            max-width: 52rem;
+            max-width: 68rem;
             margin: 0 auto;
             padding: clamp(1rem, 5vw, 3rem) clamp(1rem, 5vw, 2.5rem) 5rem;
+        }
+
+        .article-layout {
+            display: grid;
+            grid-template-columns: 12rem minmax(0, 1fr);
+            align-items: start;
+            gap: clamp(1.5rem, 4vw, 3rem);
         }
 
         header { margin: 2.75rem 0 1.75rem; }
@@ -46,15 +53,39 @@
         .subtitle { margin: .75rem 0 0; color: var(--muted); }
 
         .toc {
-            display: flex;
-            flex-wrap: wrap;
-            gap: .5rem 1.5rem;
-            padding: .8rem 0;
-            border-block: 1px solid var(--line);
-            font-size: .95rem;
+            position: sticky;
+            top: 1.5rem;
+            display: grid;
+            gap: .25rem;
+            border-inline-start: 1px solid var(--line);
+            font-size: .875rem;
         }
 
-        section { margin-top: 3rem; scroll-margin-top: 1rem; }
+        .toc a {
+            padding: .4rem .75rem;
+            margin-inline-start: -1px;
+            border-inline-start: 2px solid transparent;
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        .toc a:hover { color: var(--accent); }
+
+        .toc a[aria-current="location"] {
+            border-inline-start-color: var(--accent);
+            background: var(--soft);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        section { margin-top: 3rem; scroll-margin-top: 1.5rem; }
+        section:first-child { margin-top: 0; }
+
+        @media (max-width: 48rem) {
+            .article-layout { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+            .toc { top: 0; z-index: 1; background: var(--background); }
+            section { scroll-margin-top: 6rem; }
+        }
         .draft { color: var(--muted); }
 
         .stack {
@@ -137,10 +168,13 @@
             <p class="subtitle">Trợ lý rà soát tuân thủ thực phẩm</p>
         </header>
 
-        <nav class="toc" aria-label="Mục lục bài viết">
-            <a href="#van-de-va-giai-phap">Vấn đề và giải pháp</a>
-            <a href="#trien-khai">Triển khai</a>
-        </nav>
+        <div class="article-layout">
+            <nav class="toc" aria-label="Mục lục bài viết">
+                <a href="#van-de-va-giai-phap" aria-current="location">Vấn đề và giải pháp</a>
+                <a href="#trien-khai">Triển khai</a>
+            </nav>
+
+            <div class="article-content">
 
         <section id="van-de-va-giai-phap">
             <h2>Vấn đề và giải pháp</h2>
@@ -218,9 +252,6 @@
                             <strong>Lambda Worker</strong>
                             <div class="logic">
                                 <strong>Logic</strong>
-                                <small>Python</small>
-                                <small>Qwen3.7 Flash · GLM 5.3 Flash</small>
-                                <small>JEV 1.13</small>
                             </div>
                         </div>
                         <div class="diagram-node" style="--x:544px; --y:400px;">
@@ -238,8 +269,38 @@
             </figure>
             <p class="draft">[Placeholder 2]</p>
         </section>
+            </div>
+        </div>
     </article>
 </main>
+
+<script>
+    const toc = document.querySelector('.toc');
+    const links = [...toc.querySelectorAll('a')];
+    const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+
+    function updateOutline() {
+        const readingLine = Math.max(96, toc.getBoundingClientRect().bottom + 16);
+        const page = document.documentElement;
+        const atBottom = page.scrollTop > 0 && page.scrollHeight - page.clientHeight - page.scrollTop <= 2;
+        let active = 0;
+
+        sections.forEach((section, index) => {
+            if (atBottom || section.getBoundingClientRect().top <= readingLine) active = index;
+        });
+
+        links.forEach((link, index) => {
+            if (index === active) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+        });
+    }
+
+    window.addEventListener('scroll', updateOutline, { passive: true });
+    window.addEventListener('resize', updateOutline);
+    window.addEventListener('pageshow', updateOutline);
+    window.addEventListener('hashchange', updateOutline);
+    updateOutline();
+</script>
 
 </body>
 </html>
